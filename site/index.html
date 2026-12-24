@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AWS office hours: test environments that sleep at night</title>
+    <meta name="description" content="Work out how much you stop paying AWS when your test environments switch off at night and on weekends, and take the Terraform that does it. A personal lab by Federico Joel Rormoser." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="theme-color" content="#0c2f39" />
+    <link rel="canonical" href="https://frormoser.github.io/terraform-aws-office-hours/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://frormoser.github.io/terraform-aws-office-hours/" />
+    <meta property="og:title" content="A week has 168 hours. Your test environment needs 60." />
+    <meta property="og:description" content="Work out how much you stop paying AWS when it sleeps at night and on weekends, and take the Terraform that does it." />
+    <meta property="og:image" content="https://frormoser.github.io/terraform-aws-office-hours/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/rail-sans-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/rail-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="modulepreload" href="week.js" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="name" href="./">
+          <img src="favicon.svg" width="30" height="30" alt="" />
+          AWS office hours
+        </a>
+        <nav aria-label="Project">
+          <a href="https://github.com/frormoser/terraform-aws-office-hours">Code</a>
+          <a href="https://github.com/frormoser/terraform-aws-office-hours/actions">Checks</a>
+          <a href="https://federicorormoser.netlify.app/">Portfolio</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <form class="wrap calc" id="form" autocomplete="off">
+        <div class="words">
+          <h1>A week has 168 hours. <span>Dev needs <output id="on" for="start stop">60</output>.</span></h1>
+          <p>Test environments run all night and all weekend for nobody, and AWS charges for it. Choose when yours works:</p>
+        </div>
+
+        <figure>
+          <svg id="week" viewBox="-206 -16 676 398" role="img" aria-label="The week as a board of 24 hours by 7 days, with a bar for each day over the hours when the environment is on">
+            <g id="plate"><g class="plate"><polygon class="l" points="-201.8,120.5 227.8,368.5 227.8,356.5 -201.8,108.5"/><polygon class="r" points="429.5,252 227.8,368.5 227.8,356.5 429.5,240"/><polygon class="t" points="0,-8 429.5,240 227.8,356.5 -201.8,108.5"/></g><path class="grid strong" d="M0,0L-187.9,108.5"/><path class="grid" d="M17.3,10L-170.6,118.5"/><path class="grid" d="M34.6,20L-153.3,128.5"/><path class="grid" d="M52,30L-136,138.5"/><path class="grid" d="M69.3,40L-118.6,148.5"/><path class="grid" d="M86.6,50L-101.3,158.5"/><path class="grid strong" d="M103.9,60L-84,168.5"/><path class="grid" d="M121.2,70L-66.7,178.5"/><path class="grid" d="M138.6,80L-49.4,188.5"/><path class="grid" d="M155.9,90L-32,198.5"/><path class="grid" d="M173.2,100L-14.7,208.5"/><path class="grid" d="M190.5,110L2.6,218.5"/><path class="grid strong" d="M207.8,120L19.9,228.5"/><path class="grid" d="M225.2,130L37.2,238.5"/><path class="grid" d="M242.5,140L54.6,248.5"/><path class="grid" d="M259.8,150L71.9,258.5"/><path class="grid" d="M277.1,160L89.2,268.5"/><path class="grid" d="M294.4,170L106.5,278.5"/><path class="grid strong" d="M311.8,180L123.8,288.5"/><path class="grid" d="M329.1,190L141.2,298.5"/><path class="grid" d="M346.4,200L158.5,308.5"/><path class="grid" d="M363.7,210L175.8,318.5"/><path class="grid" d="M381.1,220L193.1,328.5"/><path class="grid" d="M398.4,230L210.4,338.5"/><path class="grid strong" d="M415.7,240L227.8,348.5"/><path class="grid strong" d="M0,0L415.7,240"/><path class="grid" d="M-26.8,15.5L388.8,255.5"/><path class="grid" d="M-53.7,31L362,271"/><path class="grid" d="M-80.5,46.5L335.2,286.5"/><path class="grid" d="M-107.4,62L308.3,302"/><path class="grid strong" d="M-134.2,77.5L281.5,317.5"/><path class="grid" d="M-161.1,93L254.6,333"/><path class="grid strong" d="M-187.9,108.5L227.8,348.5"/><text class="edge" x="-217.4" y="130.5" text-anchor="middle">12 am</text><text x="-113.4" y="190.5" text-anchor="middle">6 am</text><text x="-9.5" y="250.5" text-anchor="middle">noon</text><text x="94.4" y="310.5" text-anchor="middle">6 pm</text><text class="edge" x="198.3" y="370.5" text-anchor="middle">12 am</text><text class="day" x="423.1" y="264.8">M<tspan>on</tspan></text><text class="day" x="396.2" y="280.3">T<tspan>ue</tspan></text><text class="day" x="369.4" y="295.8">W<tspan>ed</tspan></text><text class="day" x="342.5" y="311.3">T<tspan>hu</tspan></text><text class="day" x="315.7" y="326.8">F<tspan>ri</tspan></text><text class="day" x="288.8" y="342.3">S<tspan>at</tspan></text><text class="day" x="262" y="357.8">S<tspan>un</tspan></text></g>
+            <g id="bars"><polygon class="shadow" points="116,93 323.9,213 342.7,208.4 360.9,197.9 153,77.9 134.2,82.5"/><polygon class="shadow" points="89.2,108.5 297,228.5 315.8,223.9 334,213.4 126.2,93.4 107.4,98"/><polygon class="shadow" points="62.4,124 270.2,244 289,239.4 307.2,228.9 99.3,108.9 80.5,113.5"/><polygon class="shadow" points="35.5,139.5 243.4,259.5 262.1,254.9 280.3,244.4 72.5,124.4 53.7,129"/><polygon class="shadow" points="8.7,155 216.5,275 235.3,270.4 253.5,259.9 45.6,139.9 26.8,144.5"/><g class="on"><polygon class="l" points="116,93 323.9,213 323.9,188 116,68"/><polygon class="r" points="342.1,202.5 323.9,213 323.9,188 342.1,177.5"/><polygon class="t" points="134.2,57.5 342.1,177.5 323.9,188 116,68"/></g><path class="notch" d="M151.6,67.5L133.4,78L133.4,103M168.9,77.5L150.7,88L150.7,113M186.2,87.5L168,98L168,123M203.5,97.5L185.3,108L185.3,133M220.8,107.5L202.6,118L202.6,143M238.2,117.5L220,128L220,153M255.5,127.5L237.3,138L237.3,163M272.8,137.5L254.6,148L254.6,173M290.1,147.5L271.9,158L271.9,183M307.4,157.5L289.3,168L289.3,193M324.8,167.5L306.6,178L306.6,203"/><g class="on"><polygon class="l" points="89.2,108.5 297,228.5 297,203.5 89.2,83.5"/><polygon class="r" points="315.2,218 297,228.5 297,203.5 315.2,193"/><polygon class="t" points="107.4,73 315.2,193 297,203.5 89.2,83.5"/></g><path class="notch" d="M124.7,83L106.5,93.5L106.5,118.5M142,93L123.8,103.5L123.8,128.5M159.3,103L141.2,113.5L141.2,138.5M176.7,113L158.5,123.5L158.5,148.5M194,123L175.8,133.5L175.8,158.5M211.3,133L193.1,143.5L193.1,168.5M228.6,143L210.4,153.5L210.4,178.5M246,153L227.8,163.5L227.8,188.5M263.3,163L245.1,173.5L245.1,198.5M280.6,173L262.4,183.5L262.4,208.5M297.9,183L279.7,193.5L279.7,218.5"/><g class="on"><polygon class="l" points="62.4,124 270.2,244 270.2,219 62.4,99"/><polygon class="r" points="288.4,233.5 270.2,244 270.2,219 288.4,208.5"/><polygon class="t" points="80.5,88.5 288.4,208.5 270.2,219 62.4,99"/></g><path class="notch" d="M97.9,98.5L79.7,109L79.7,134M115.2,108.5L97,119L97,144M132.5,118.5L114.3,129L114.3,154M149.8,128.5L131.6,139L131.6,164M167.1,138.5L149,149L149,174M184.5,148.5L166.3,159L166.3,184M201.8,158.5L183.6,169L183.6,194M219.1,168.5L200.9,179L200.9,204M236.4,178.5L218.2,189L218.2,214M253.7,188.5L235.6,199L235.6,224M271.1,198.5L252.9,209L252.9,234"/><g class="on"><polygon class="l" points="35.5,139.5 243.4,259.5 243.4,234.5 35.5,114.5"/><polygon class="r" points="261.5,249 243.4,259.5 243.4,234.5 261.5,224"/><polygon class="t" points="53.7,104 261.5,224 243.4,234.5 35.5,114.5"/></g><path class="notch" d="M71,114L52.8,124.5L52.8,149.5M88.3,124L70.1,134.5L70.1,159.5M105.7,134L87.5,144.5L87.5,169.5M123,144L104.8,154.5L104.8,179.5M140.3,154L122.1,164.5L122.1,189.5M157.6,164L139.4,174.5L139.4,199.5M174.9,174L156.8,184.5L156.8,209.5M192.3,184L174.1,194.5L174.1,219.5M209.6,194L191.4,204.5L191.4,229.5M226.9,204L208.7,214.5L208.7,239.5M244.2,214L226,224.5L226,249.5"/><g class="on"><polygon class="l" points="8.7,155 216.5,275 216.5,250 8.7,130"/><polygon class="r" points="234.7,264.5 216.5,275 216.5,250 234.7,239.5"/><polygon class="t" points="26.8,119.5 234.7,239.5 216.5,250 8.7,130"/></g><path class="notch" d="M44.2,129.5L26,140L26,165M61.5,139.5L43.3,150L43.3,175M78.8,149.5L60.6,160L60.6,185M96.1,159.5L77.9,170L77.9,195M113.4,169.5L95.3,180L95.3,205M130.8,179.5L112.6,190L112.6,215M148.1,189.5L129.9,200L129.9,225M165.4,199.5L147.2,210L147.2,235M182.7,209.5L164.5,220L164.5,245M200.1,219.5L181.9,230L181.9,255M217.4,229.5L199.2,240L199.2,265"/></g>
+          </svg>
+          <figcaption id="now"></figcaption>
+        </figure>
+
+        <div class="controls">
+          <fieldset class="days">
+            <legend>Days</legend>
+            <div>
+              <label title="Monday"><input type="checkbox" name="day" value="MON" aria-label="Monday" checked /><span aria-hidden="true">M</span></label>
+              <label title="Tuesday"><input type="checkbox" name="day" value="TUE" aria-label="Tuesday" checked /><span aria-hidden="true">T</span></label>
+              <label title="Wednesday"><input type="checkbox" name="day" value="WED" aria-label="Wednesday" checked /><span aria-hidden="true">W</span></label>
+              <label title="Thursday"><input type="checkbox" name="day" value="THU" aria-label="Thursday" checked /><span aria-hidden="true">T</span></label>
+              <label title="Friday"><input type="checkbox" name="day" value="FRI" aria-label="Friday" checked /><span aria-hidden="true">F</span></label>
+              <label title="Saturday"><input type="checkbox" name="day" value="SAT" aria-label="Saturday" /><span aria-hidden="true">S</span></label>
+              <label title="Sunday"><input type="checkbox" name="day" value="SUN" aria-label="Sunday" /><span aria-hidden="true">S</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="hours">
+            <legend>Hours <span id="range">8 am to 8 pm</span></legend>
+            <div class="dual" id="dual">
+              <input type="range" id="start" min="0" max="22" value="8" aria-label="It starts at" aria-valuetext="8 am" />
+              <input type="range" id="stop" min="1" max="23" value="20" aria-label="It stops at" aria-valuetext="8 pm" />
+            </div>
+          </fieldset>
+          <label class="cost">
+            Cost today, per month
+            <span><i aria-hidden="true">$</i><input id="cost" inputmode="numeric" maxlength="9" value="500" /></span>
+          </label>
+        </div>
+
+        <dl class="results">
+          <div><dt>fewer hours to pay for</dt><dd id="percent">64%</dd></div>
+          <div><dt>less every month</dt><dd id="less">$321</dd></div>
+        </dl>
+
+        <p class="fine">
+          An estimate for what AWS charges by the hour: containers, instances and databases. Disks, IP addresses and load
+          balancers are charged even with everything off.
+        </p>
+      </form>
+
+      <section class="use">
+        <div class="wrap">
+          <div>
+            <h2>Take it with you</h2>
+            <p>This is the module with the hours you just chose. Change the names for the ones of your own resources and apply it.</p>
+            <p><a href="https://github.com/frormoser/terraform-aws-office-hours#readme">How to use it, step by step</a></p>
+          </div>
+          <div class="code">
+            <div class="file">
+              office-hours.tf
+              <button type="button" id="copy" hidden><span aria-live="polite">Copy</span></button>
+            </div>
+            <pre tabindex="0" aria-label="Terraform"><code id="code">module <b>"office_hours"</b> {
+  source = <b>"github.com/frormoser/terraform-aws-office-hours?ref=v1.0.0"</b>
+
+  name      = <b>"dev"</b>
+  time_zone = <b>"Europe/Berlin"</b>
+  start     = <b>"08:00"</b>
+  stop      = <b>"20:00"</b>
+  days      = [<b>"MON"</b>, <b>"TUE"</b>, <b>"WED"</b>, <b>"THU"</b>, <b>"FRI"</b>]
+
+  <i># What sleeps: use the names of your own resources</i>
+  ecs_services  = { api = { cluster = <b>"dev"</b>, service = <b>"api"</b> } }
+  rds_instances = { database = <b>"dev-postgres"</b> }
+}
+</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap facts">
+        <h2>Safe to leave alone</h2>
+        <ul class="drawn">
+          <li>
+            <svg class="icon" viewBox="-92 -62 184 122" width="184" height="122" aria-hidden="true"><g class="plate"><polygon class="l" points="-83.1,7 0,55 0,48 -83.1,0"/><polygon class="r" points="83.1,7 0,55 0,48 83.1,0"/><polygon class="t" points="0,-48 83.1,0 0,48 -83.1,0"/></g><g class="on"><polygon class="l" points="-19.1,-30 0,-19 0,-41 -19.1,-52"/><polygon class="r" points="19.1,-30 0,-19 0,-41 19.1,-52"/><polygon class="t" points="0,-63 19.1,-52 0,-41 -19.1,-52"/></g><g class="on"><polygon class="l" points="3.5,-17 22.5,-6 22.5,-28 3.5,-39"/><polygon class="r" points="41.6,-17 22.5,-6 22.5,-28 41.6,-39"/><polygon class="t" points="22.5,-50 41.6,-39 22.5,-28 3.5,-39"/></g><g class="on"><polygon class="l" points="-41.6,-17 -22.5,-6 -22.5,-28 -41.6,-39"/><polygon class="r" points="-3.5,-17 -22.5,-6 -22.5,-28 -3.5,-39"/><polygon class="t" points="-22.5,-50 -3.5,-39 -22.5,-28 -41.6,-39"/></g><g class="on"><polygon class="l" points="-19.1,-4 0,7 0,-15 -19.1,-26"/><polygon class="r" points="19.1,-4 0,7 0,-15 19.1,-26"/><polygon class="t" points="0,-37 19.1,-26 0,-15 -19.1,-26"/></g><g class="teal"><polygon class="l" points="65,-3 71,0.5 71,-33.5 65,-37"/><polygon class="r" points="77.1,-3 71,0.5 71,-33.5 77.1,-37"/><polygon class="t" points="71,-40.5 77.1,-37 71,-33.5 65,-37"/></g><g class="red"><polygon class="l" points="-5.2,21 0,24 0,13 -5.2,10"/><polygon class="r" points="71,-17 0,24 0,13 71,-28"/><polygon class="t" points="65.8,-31 71,-28 0,13 -5.2,10"/></g><g class="teal"><polygon class="l" points="-11.3,41 -5.2,44.5 -5.2,10.5 -11.3,7"/><polygon class="r" points="0.9,41 -5.2,44.5 -5.2,10.5 0.9,7"/><polygon class="t" points="-5.2,3.5 0.9,7 -5.2,10.5 -11.3,7"/></g></svg>
+            <h3>It refuses production</h3>
+            <p>Anything called prod is rejected before it reaches AWS, and the permission only covers the resources you list.</p>
+          </li>
+          <li>
+            <svg class="icon" viewBox="-92 -62 184 122" width="184" height="122" aria-hidden="true"><g class="plate"><polygon class="l" points="-83.1,7 0,55 0,48 -83.1,0"/><polygon class="r" points="83.1,7 0,55 0,48 83.1,0"/><polygon class="t" points="0,-48 83.1,0 0,48 -83.1,0"/></g><g class="bone"><path class="l" d="M-47,-20V0A47,27 0 0 0 47,0V-20z"/><ellipse class="t" cx="0" cy="-20" rx="47" ry="27"/></g><path class="dial" d="M37.2,-20L41.9,-20M32.2,-9.3L36.3,-7.9M18.6,-1.4L20.9,0.9M0,1.5L0,4.2M-18.6,-1.4L-20.9,0.9M-32.2,-9.3L-36.3,-7.9M-37.2,-20L-41.9,-20M-32.2,-30.7L-36.3,-32.1M-18.6,-38.6L-20.9,-40.9M0,-41.5L0,-44.2M18.6,-38.6L20.9,-40.9M32.2,-30.7L36.3,-32.1"/><path class="hand" d="M30.7,-20L0,-20L-10.2,-30.2"/></svg>
+            <h3>Nothing to maintain</h3>
+            <p>AWS's own scheduler makes the calls. There is no Lambda, no server and no code that gets old.</p>
+          </li>
+          <li>
+            <svg class="icon" viewBox="-92 -62 184 122" width="184" height="122" aria-hidden="true"><g class="plate"><polygon class="l" points="-83.1,7 0,55 0,48 -83.1,0"/><polygon class="r" points="83.1,7 0,55 0,48 83.1,0"/><polygon class="t" points="0,-48 83.1,0 0,48 -83.1,0"/></g><g class="bone"><polygon class="l" points="-52,-10 -17.3,10 -17.3,-3 -52,-23"/><polygon class="r" points="17.3,-10 -17.3,10 -17.3,-3 17.3,-23"/><polygon class="t" points="-17.3,-43 17.3,-23 -17.3,-3 -52,-23"/></g><path class="lamp lit" d="M-47.6,-14L-32,-5"/><g class="bone"><polygon class="l" points="-52,-25 -17.3,-5 -17.3,-18 -52,-38"/><polygon class="r" points="17.3,-25 -17.3,-5 -17.3,-18 17.3,-38"/><polygon class="t" points="-17.3,-58 17.3,-38 -17.3,-18 -52,-38"/></g><path class="lamp lit" d="M-47.6,-29L-32,-20"/><g class="bone"><polygon class="l" points="-52,-40 -17.3,-20 -17.3,-33 -52,-53"/><polygon class="r" points="17.3,-40 -17.3,-20 -17.3,-33 17.3,-53"/><polygon class="t" points="-17.3,-73 17.3,-53 -17.3,-33 -52,-53"/></g><path class="lamp lit" d="M-47.6,-44L-32,-35"/><g class="off"><polygon class="l" points="22.5,3 43.3,15 43.3,-5 22.5,-17"/><polygon class="r" points="64.1,3 43.3,15 43.3,-5 64.1,-17"/><polygon class="t" points="43.3,-29 64.1,-17 43.3,-5 22.5,-17"/></g><path class="lamp" d="M28.1,-2.7L37.7,2.8"/><g class="off"><polygon class="l" points="-15.6,25 5.2,37 5.2,17 -15.6,5"/><polygon class="r" points="26,25 5.2,37 5.2,17 26,5"/><polygon class="t" points="5.2,-7 26,5 5.2,17 -15.6,5"/></g><path class="lamp" d="M-10,19.3L-0.4,24.8"/></svg>
+            <h3>The database wakes up first</h3>
+            <p>It starts 15 minutes before the rest, and each service comes back with the tasks it had.</p>
+          </li>
+        </ul>
+        <h2>Before you use it</h2>
+        <ul>
+          <li>
+            <h3>Holidays</h3>
+            <p>It has no calendar: on a holiday it starts like on any other weekday.</p>
+          </li>
+          <li>
+            <h3>Someone works on a Saturday</h3>
+            <p>The module prints the commands to turn everything on by hand, and off again.</p>
+          </li>
+          <li>
+            <h3>Services that scale by themselves</h3>
+            <p>Their minimum has to be zero tasks, or they turn themselves back on.</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>
+        Personal lab by <a href="https://federicorormoser.netlify.app/">Federico Joel Rormoser</a>. The numbers are worked out in
+        your browser: there is no AWS account behind this page.
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+# A module leaves the choice of provider version to whoever uses it
+.terraform.lock.hcl
+
+# Python
+.venv/
+__pycache__/

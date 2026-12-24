@@ -1,0 +1,664 @@
+/* Rail Sans is a subset of Mona Sans (OFL). License in fonts/OFL.txt */
+@font-face {
+  font-family: "Rail Sans";
+  src: url("fonts/rail-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rail Sans Display";
+  src: url("fonts/rail-sans-display.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0c2f39;
+  --bg-2: #123c48;
+  --deep: #08242d;
+  --line: rgb(206 232 236 / 0.17);
+  --ink: #f3f7f6;
+  --ink-2: #bdd0d3;
+  --ink-3: #93adb3;
+  --orange: #ff8a3d;
+  --orange-t: #ffb27a;
+  --orange-r: #c65812;
+  --green: #37c98b;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+* {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  min-height: 100svh;
+  background: radial-gradient(64rem 36rem at 70% 19rem, #17505f, transparent 74%) no-repeat, var(--bg);
+  color: var(--ink-2);
+  font: 400 1.0625rem/1.55 "Rail Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 48px);
+}
+a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.18s;
+}
+a:hover {
+  text-decoration-color: var(--orange);
+}
+:focus-visible {
+  outline: 2px solid #9be4ee;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+h1,
+h2,
+h3,
+legend,
+.cost {
+  color: var(--ink);
+}
+h1,
+h2,
+.results dd {
+  font-family: "Rail Sans Display", "Rail Sans", system-ui, sans-serif;
+  font-weight: 660;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+h3 {
+  font-size: 1.2rem;
+  font-weight: 620;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+}
+p {
+  text-wrap: pretty;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+.days label {
+  cursor: pointer;
+}
+
+/* ---------- Header ---------- */
+.top {
+  border-bottom: 1px solid var(--line);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  min-height: 64px;
+}
+.name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.bar nav {
+  display: flex;
+  flex: none;
+  gap: clamp(14px, 2.6vw, 28px);
+}
+.bar nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.bar nav a:hover {
+  color: var(--ink);
+}
+
+/* ---------- Calculator ---------- */
+.calc {
+  display: grid;
+  gap: 26px 56px;
+  padding-block: clamp(32px, 5vw, 48px) clamp(48px, 6vw, 72px);
+}
+h1 {
+  font-size: clamp(2.35rem, 10.2vw, 3.7rem);
+}
+h1 span {
+  display: block;
+}
+output {
+  color: var(--orange);
+}
+.words p {
+  max-width: 44ch;
+  margin-top: 18px;
+}
+
+/* The week */
+figure {
+  margin-inline: -8px;
+}
+#week {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+#week text {
+  fill: var(--ink-3);
+  font: 560 15px/1 "Rail Sans", system-ui, sans-serif;
+}
+@media (max-width: 999px) {
+  #week .edge { display: none; }
+}
+@media (max-width: 640px) {
+  #week text { font-size: 27px; }
+  #week tspan { display: none; }
+}
+.plate .t { fill: #164450; }
+.plate .l { fill: #103843; }
+.plate .r { fill: #0a2a33; }
+.grid { fill: none; stroke: #cee8ec; stroke-opacity: 0.1; }
+.strong { stroke-opacity: 0.27; }
+.on .t { fill: var(--orange-t); }
+.on .l { fill: var(--orange); }
+.on .r { fill: var(--orange-r); }
+.notch { fill: none; stroke: #5c2200; stroke-opacity: 0.32; }
+.shadow { fill: #04191f; fill-opacity: 0.42; }
+.spot { fill: #04191f; fill-opacity: 0.55; }
+.stick { stroke: var(--ink); stroke-width: 2.2; }
+.head { fill: var(--green); stroke: var(--ink); stroke-width: 2; }
+figcaption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 1.6em;
+  padding-inline: 8px;
+  color: var(--ink-3);
+  font-size: 0.95rem;
+}
+figcaption:not(:empty)::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+}
+[data-on="false"] figcaption::before {
+  background: var(--ink-3);
+}
+[data-on="false"] .head {
+  fill: var(--ink-3);
+}
+
+/* Small drawings */
+.icon {
+  display: block;
+  width: 148px;
+  height: auto;
+  margin: 0 0 14px -8px;
+  overflow: visible;
+}
+.bone .t { fill: #f6f9f8; }
+.bone .l { fill: #b7cacd; }
+.bone .r { fill: #8199a0; }
+.teal .t { fill: #7fd6e2; }
+.teal .l { fill: #2e93a4; }
+.teal .r { fill: #1a6474; }
+.red .t { fill: #ff9a94; }
+.red .l { fill: #e5464d; }
+.red .r { fill: #972433; }
+.off .t { fill: #23596a; }
+.off .l { fill: #174653; }
+.off .r { fill: #103843; }
+.lamp { fill: none; stroke: var(--ink-3); stroke-opacity: 0.5; stroke-width: 3.4; stroke-linecap: round; }
+.lamp.lit { stroke: var(--green); stroke-opacity: 1; }
+.hand { fill: none; stroke: var(--bg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dial { fill: none; stroke: var(--bg); stroke-opacity: 0.35; stroke-width: 1.6; }
+
+/* The controls */
+.controls {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+fieldset {
+  padding: 0;
+  border: 0;
+}
+legend,
+.cost {
+  padding: 0;
+  font-weight: 580;
+}
+legend {
+  display: flex;
+  width: 100%;
+  max-width: 420px;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+#range {
+  color: var(--orange-t);
+}
+.days div {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px;
+  max-width: 420px;
+}
+.days label {
+  position: relative;
+  display: block;
+}
+.days input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* Keys with an edge: a day that is on stands up, one that is off is pressed */
+.days label span {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+  font-weight: 640;
+  transform: translateY(3px);
+  transition: background-color 0.18s, color 0.18s, box-shadow 0.14s, transform 0.14s;
+}
+.days input:checked + span {
+  background: var(--orange);
+  box-shadow: 0 4px 0 var(--orange-r);
+  color: var(--bg);
+  transform: none;
+}
+.days input:focus-visible + span {
+  outline: 2px solid #9be4ee;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .days label:hover span {
+    background: #1a4c5a;
+  }
+  .days label:hover input:checked + span {
+    background: #ffa566;
+  }
+}
+
+/* Two handles on one track */
+.dual {
+  --from: 0.348;
+  --to: 0.87;
+  --knob: 30px;
+  position: relative;
+  height: 44px;
+  max-width: 420px;
+}
+.dual::before,
+.dual::after {
+  content: "";
+  position: absolute;
+  top: 19px;
+  height: 6px;
+  border-radius: 3px;
+}
+.dual::before {
+  inset-inline: 0;
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.dual::after {
+  left: calc(var(--knob) / 2 + (100% - var(--knob)) * var(--from));
+  right: calc(var(--knob) / 2 + (100% - var(--knob)) * (1 - var(--to)));
+  background: var(--orange);
+}
+.dual input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  height: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+}
+/* Both go over the same 24 hours, although each stops one hour before the end */
+#start {
+  width: calc(var(--knob) + (100% - var(--knob)) * 22 / 23);
+}
+#stop {
+  left: calc((100% - var(--knob)) / 23);
+  width: calc(var(--knob) + (100% - var(--knob)) * 22 / 23);
+}
+.dual input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--knob);
+  height: var(--knob);
+  border: 3px solid var(--orange);
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 2px 8px rgb(4 25 31 / 0.6);
+  cursor: grab;
+  pointer-events: auto;
+}
+.dual input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--knob);
+  height: var(--knob);
+  border: 3px solid var(--orange);
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 2px 8px rgb(4 25 31 / 0.6);
+  cursor: grab;
+  pointer-events: auto;
+}
+.dual input:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+.dual input:focus-visible {
+  outline: none;
+}
+.dual input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #9be4ee;
+  outline-offset: 3px;
+}
+.dual input:focus-visible::-moz-range-thumb {
+  outline: 2px solid #9be4ee;
+  outline-offset: 3px;
+}
+
+.cost {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 420px;
+}
+.cost span {
+  position: relative;
+  flex: none;
+}
+.cost i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--ink-3);
+  font-style: normal;
+}
+.cost input {
+  width: 138px;
+  height: 46px;
+  padding: 0 14px 0 30px;
+  border: 1px solid var(--ink-3);
+  border-radius: 8px;
+  background: rgb(5 26 33 / 0.5);
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* What changes. On a phone it goes above the controls, to be seen while they move */
+.results {
+  order: 1;
+}
+.controls {
+  order: 2;
+}
+.fine {
+  order: 3;
+}
+.results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px clamp(28px, 5vw, 64px);
+}
+.results div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.results dd {
+  color: var(--ink);
+  font-size: clamp(2.9rem, 13vw, 4.3rem);
+}
+.results dt {
+  margin-top: 4px;
+  color: var(--ink);
+  font-weight: 560;
+}
+.fine {
+  max-width: 62ch;
+  color: var(--ink-3);
+  font-size: 0.95rem;
+}
+
+/* ---------- Terraform ---------- */
+.use {
+  background: var(--deep);
+  clip-path: polygon(0 calc(100vw * 0.018), 100% 0, 100% 100%, 0 100%);
+}
+.use .wrap {
+  display: grid;
+  gap: 28px 64px;
+  padding-block: clamp(64px, 9vw, 104px) clamp(52px, 7vw, 80px);
+}
+h2 {
+  font-size: clamp(1.8rem, 6.6vw, 2.5rem);
+}
+.use h2 + p,
+.use p + p {
+  max-width: 40ch;
+  margin-top: 16px;
+}
+.code {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgb(4 25 31 / 0.62);
+}
+.file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 8px 12px 10px clamp(18px, 3vw, 28px);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 0.95rem;
+}
+pre {
+  overflow-x: auto;
+  padding: 20px clamp(18px, 3vw, 28px) 24px;
+  border-radius: 0 0 10px 10px;
+  color: var(--ink-2);
+  font: 0.9rem/1.65 ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  tab-size: 2;
+}
+code {
+  font: inherit;
+}
+code b {
+  color: var(--orange-t);
+  font-weight: 400;
+}
+code i {
+  color: var(--ink-3);
+  font-style: normal;
+}
+#copy {
+  min-width: 78px;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--orange);
+  box-shadow: 0 4px 0 var(--orange-r);
+  color: var(--bg);
+  font-size: 0.95rem;
+  font-weight: 620;
+  transition: background-color 0.18s, box-shadow 0.1s, transform 0.1s;
+}
+#copy:hover {
+  background: #ffa566;
+}
+#copy:active {
+  box-shadow: 0 1px 0 var(--orange-r);
+  transform: translateY(3px);
+}
+
+/* ---------- What to know ---------- */
+.facts {
+  padding-block: clamp(56px, 8vw, 92px);
+}
+.facts ul {
+  display: grid;
+  gap: 26px 44px;
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.facts ul + h2 {
+  margin-top: clamp(52px, 7vw, 76px);
+}
+.facts li p {
+  margin-top: 6px;
+}
+
+footer p {
+  padding-block: 22px 30px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 760px) {
+  .facts ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .calc {
+    grid-template: "words week" auto "controls week" 1fr "controls results" auto "controls fine" auto / minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+  .words {
+    grid-area: words;
+  }
+  h1 {
+    font-size: clamp(3rem, 4.5vw, 3.7rem);
+  }
+  figure {
+    grid-area: week;
+    margin: -12px -20px 0 -28px;
+  }
+  .controls {
+    grid-area: controls;
+  }
+  .results {
+    grid-area: results;
+  }
+  .fine {
+    grid-area: fine;
+    margin-top: -10px;
+  }
+  .use .wrap {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+/* Laptops with little height: the drawing, the controls and the result fit together */
+@media (min-width: 1000px) and (max-height: 780px) {
+  .calc {
+    gap: 14px 56px;
+    padding-block: 26px 56px;
+  }
+  h1 {
+    font-size: 3.05rem;
+  }
+  .words p {
+    margin-top: 12px;
+  }
+  figure {
+    max-width: 610px;
+    margin-top: -4px;
+  }
+  .controls {
+    gap: 14px;
+  }
+  .results dd {
+    font-size: 3.4rem;
+  }
+  .fine {
+    margin-top: -4px;
+  }
+}
+@media (max-width: 420px) {
+  .name img {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  h1,
+  .words p,
+  .controls,
+  .results {
+    animation: settle 0.7s var(--out) both;
+  }
+  .controls {
+    animation-delay: 80ms;
+  }
+  .results {
+    animation-delay: 140ms;
+  }
+}
+@keyframes settle {
+  from {
+    transform: translateY(16px);
+  }
+}
